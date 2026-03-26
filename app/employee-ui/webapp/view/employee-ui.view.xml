@@ -1,0 +1,6 @@
+<mvc:View controllerName="company.it.employeeui.controller.employee-ui"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    </Page>
+</mvc:View>

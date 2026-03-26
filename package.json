@@ -1,0 +1,48 @@
+{
+  "name": "it-device-manager",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@cap-js/hana": "^2",
+    "@sap/cds": "^9",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "cds-plugin-ui5": "^0.13.0"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-admin-ui": "cds watch --open company.it.adminui/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-employee-ui": "cds watch --open company.it.employeeui/index.html?sap-ui-xx-viewCache=false --livereload false"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sql"
+      },
+      "auth": {
+        "strategy": "mock",
+        "users": {
+          "admin@company.com": {
+            "roles": [
+              "Admin"
+            ]
+          },
+          "john.doe@company.com": {
+            "roles": [
+              "Employee"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/admin-ui"
+  ]
+}
